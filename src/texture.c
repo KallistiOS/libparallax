@@ -13,8 +13,20 @@
 #include <kos/dbglog.h>
 
 #include "texture.h"
-#include <png/png.h>
-#include <jpeg/jpeg.h>
+
+/* Allow both old kos-ports location and standard */
+#if __has_include("png/png.h")
+    #include <png/png.h>
+#else
+    #include <kospng.h>
+#endif
+
+#if __has_include("jpeg/jpeg.h")
+    #include <jpeg/jpeg.h>
+#else
+    #include <kosjpeg.h>
+#endif
+
 #include <kmg/kmg.h>
 
 /* See the header file for all comments and documentation */
